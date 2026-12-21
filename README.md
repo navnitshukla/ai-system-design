@@ -19,10 +19,11 @@ A free, open study site for **AI system design**: production-grade questions wit
 |---|---|---|
 | **ShopNest Assistant: from demo to 10,000 customers** | Take an agentic shopping assistant to production: requirements and capacity math, auth, rate limits and token budgets, guardrails, semantic cache, data freshness (CDC), human handoff, model routing, provider fallback, peak traffic, observability, release. | 13 |
 | **CaseFlow: a multi-tenant agent platform on one shared AI gateway** | One gateway, tool server and table set for every tenant: tenant = role, row access by role, entitlements, External OAuth, delegated agent tokens, agent-aware masking, agent-to-agent delegation, tool proxy, attribution and chargeback, lifecycle. Ends with a step-by-step worked example. | 13 |
+| **Variance analysis copilot: “Math is Free”, v2 on Snowflake** | Month-end variance commentary where the math is exact: a deterministic variance engine, semantic layer, price/volume/mix bridge and key-driver analysis, narration that never writes a number, a verification gate, sign-off, “ask why” chat and proactive anomaly alerts. Builds on the original [Math is Free](https://cloudandcoffeewithnavnit.substack.com/p/math-is-free-no-need-to-pay-ai-for) design. | 12 |
 
 Each stage shows the **incident**, the **questions to ask**, **what we add**, how it maps to **Snowflake**, and links to deep-dive questions. You can toggle the diagram between **high-level design** and the **Snowflake low-level design**; newly added components are highlighted, and components outside Snowflake are marked.
 
-### Question bank (33 questions)
+### Question bank (37 questions)
 
 | Topic | Questions | Examples |
 |---|---|---|
@@ -31,6 +32,7 @@ Each stage shows the **incident**, the **questions to ask**, **what we add**, ho
 | LLM Fundamentals & Inference | 3 | Parallel training vs sequential decoding · TTFT vs TPS · scaling inference 100× |
 | Platform & Governance | 9 | LLM gateway · model cascades · multi-tenant isolation · delegated agent identity · agent-aware masking · delegation chains · third-party tools · attribution · tenant lifecycle |
 | Production Readiness | 8 | Is the prototype ready? · requirements and estimation · rate limits · input/output guardrails · semantic cache · CDC freshness · human handoff · observability |
+| Finance & Analytics AI | 4 | Don’t send the spreadsheet to the LLM · hallucination-proof financial commentary · key-driver analysis · proactive variance monitoring |
 | Evaluation | 1 | High eval scores, unhappy users |
 
 Every question has four tabs:
@@ -74,9 +76,10 @@ assets/
 data/
   sections.js              topics + content schema (read this first)
   rag.js, agents.js, inference.js, platform.js,
-  agent-identity.js, production.js, eval.js      question bank, one file per topic
+  agent-identity.js, production.js, finance.js, eval.js   question bank, one file per topic
   case-studies.js          ShopNest case study
   case-agent-platform.js   CaseFlow case study
+  case-variance.js         Variance analysis copilot case study
 tools/
   validate.js              checks content fields and cross-links
 ```
@@ -102,7 +105,7 @@ It checks that every question has all the required fields and valid sections, an
 
 - The Snowflake SQL is a **reference design** to validate while building. Function signatures, parameters and feature availability change, so always check the current [Snowflake documentation](https://docs.snowflake.com/).
 - Some designs include components that live **outside Snowflake**, such as CDN/WAF, identity providers and third-party tools. They're marked as external.
-- Company names in the case studies (ShopNest, CaseFlow, Acme Law, Globex Legal) are **fictional**.
+- Company names in the case studies (ShopNest, CaseFlow, Meridian Corp, Acme Law, Globex Legal) are **fictional**.
 - This is a personal learning project, not an official Snowflake resource.
 
 ## Contributing

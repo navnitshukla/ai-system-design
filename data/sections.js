@@ -36,6 +36,7 @@ window.SECTIONS = [
   { id: "inference", name: "LLM Fundamentals & Inference", blurb: "Why generation is sequential, how to measure latency and how to scale serving." },
   { id: "platform", name: "Platform & Governance", blurb: "Governed LLM access, model cascades and multi-tenant isolation." },
   { id: "prod", name: "Production Readiness", blurb: "Taking an AI assistant from demo to production: requirements, abuse protection, guardrails, caching, freshness, escalation and observability." },
+  { id: "analytics", name: "Finance & Analytics AI", blurb: "AI for numbers: deterministic math, automated driver analysis, hallucination-proof commentary and proactive monitoring." },
   { id: "eval", name: "Evaluation", blurb: "Why offline scores diverge from user reality and how to close the loop." }
 ];
 

@@ -439,7 +439,9 @@
       '<div class="crumbs"><a href="#/">Overview</a> &rsaquo; Case studies &rsaquo; ' + esc(cs.title) + "</div>" +
       '<h1 class="q-title">' + esc(cs.title) + "</h1>" +
       (stageN === 0 ? '<div class="callout scenario"><div class="label">The story</div><p>' + esc(cs.story) + "</p>" +
-        '<p class="cast">' + (cs.cast || []).map(function (c) { return "<b>" + esc(c[0]) + "</b> — " + esc(c[1]); }).join(" &middot; ") + "</p></div>" : "") +
+        '<p class="cast">' + (cs.cast || []).map(function (c) { return "<b>" + esc(c[0]) + "</b> — " + esc(c[1]); }).join(" &middot; ") + "</p>" +
+        (cs.link && /^https:\/\//.test(cs.link.url) ? '<p class="cast"><a href="' + esc(cs.link.url) + '" target="_blank" rel="noopener">' + esc(cs.link.label) + " &#8599;</a></p>" : "") +
+        "</div>" : "") +
 
       '<div class="stepper">' + cs.stages.map(function (s, n) {
         return '<a class="step' + (n === stageN ? " active" : "") + (n < stageN ? " past" : "") + '" href="#/case/' + cs.id + "/" + n +
